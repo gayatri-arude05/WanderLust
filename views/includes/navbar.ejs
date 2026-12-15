@@ -1,0 +1,140 @@
+
+
+
+
+
+<style>
+    .search-form {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }
+
+    .search-inp {
+        border-radius: 25px;
+        padding: 0.5rem 1.5rem;
+        font-size: 0.9rem;
+        width: 270px;
+        height: 48px;
+    }
+
+    .search-btn {
+        background-color: #fe424d;
+        color: #fff;
+        border-radius: 25px;
+        padding: 0 1.3rem;
+        height: 48px;
+        min-width: 100px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+    }
+
+    .search-btn:hover {
+        background-color: #fe424d;
+        color: #fff;
+    }
+
+    .search-btn i {
+        display: inline-block;
+    }
+
+    @media (max-width: 767px) {
+        .search-form {
+            margin: 0.8rem 0;
+            width: 100%;
+        }
+
+        .search-inp {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+    <div class="container-fluid">
+
+        <!-- BRAND LOGO -->
+        <a class="navbar-brand" href="/listings">
+            <i class="fa-regular fa-compass"></i>
+        </a>
+
+        <!-- TOGGLER BUTTON -->
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNavAltMarkup"
+            aria-controls="navbarNavAltMarkup"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- NAVBAR LINKS -->
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+            <!-- EXPLORE -->
+            <div class="navbar-nav">
+                <a class="nav-link" href="/listings">Explore</a>
+            </div>
+
+            <!-- SEARCH BAR -->
+            <form
+                class="search-form mx-auto"
+                role="search"
+                action="/listings"
+                method="GET"
+            >
+                <input
+                    class="form-control search-inp"
+                    type="search"
+                    name="search"
+                    value="<%= typeof search !== 'undefined' ? search : '' %>"
+                    placeholder="Search destinations"
+                    aria-label="Search destinations"
+                />
+
+                <button class="btn search-btn" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </button>
+            </form>
+
+            <!-- RIGHT SIDE LINKS -->
+            <div class="navbar-nav ms-auto">
+
+                <a class="nav-link" href="/listings/new">
+                    Airbnb your home
+                </a>
+
+                <% if (!currUser) { %>
+
+                    <a class="nav-link" href="/signup">
+                        <b>Sign up</b>
+                    </a>
+
+                    <a class="nav-link" href="/login">
+                        <b>Log in</b>
+                    </a>
+
+                <% } %>
+
+                <% if (currUser) { %>
+
+                    <a class="nav-link" href="/logout">
+                        <b>Log out</b>
+                    </a>
+
+                <% } %>
+
+            </div>
+
+        </div>
+    </div>
+</nav>
